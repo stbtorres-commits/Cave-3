@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Cave à Vin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   DESIGN SYSTEM — Cave à Vin Luxe
+══════════════════════════════════════════ */
+:root {
+  --bg:          #1E0A0A;
+  --bg2:         #2C0F0F;
+  --bg3:         #3A1515;
+  --surface:     rgba(255,255,255,0.04);
+  --surface2:    rgba(255,255,255,0.07);
+  --gold:        #C8A84B;
+  --gold-light:  #E2CC88;
+  --gold-dim:    rgba(200,168,75,0.18);
+  --gold-border: rgba(200,168,75,0.28);
+  --cream:       #F2EBD9;
+  --cream-dim:   #C8B89A;
+  --stone:       #8C7A68;
+  --stone-light: #B8A890;
+  --ink:         #120606;
+  --red:         #8B1A1A;
+  --red-bright:  #C0392B;
+  --white-wine:  #C8B84A;
+  --rose-wine:   #C8607A;
+  --sparkling:   #6AA8C8;
+  --other:       #7A6A5A;
+  --success:     #5A9A5A;
+  --danger:      #C0392B;
+  --border:      1px solid var(--gold-border);
+  --r:           5px;
+  --r2:          10px;
+  --shadow:      0 8px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  min-height: 100vh;
+  font-weight: 300;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+/* Ambient background */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 5%, rgba(139,26,26,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 85% 90%, rgba(58,21,21,0.6) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.012) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.012) 80px);
+}
+
+#app { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 99px; }
+
+/* ══════ HEADER ══════ */
+header {
+  position: sticky; top: 0; z-index: 50;
+  height: 62px;
+  display: flex; align-items: center; gap: 0;
+  padding: 0 28px;
+  background: rgba(30,10,10,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: var(--border);
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 600; color: var(--gold);
+  letter-spacing: 0.04em; white-space: nowrap;
+  text-decoration: none;
+}
+.logo-icon { font-size: 20px; line-height: 1; }
+.logo em { font-style: italic; font-weight: 300; color: var(--gold-light); }
+
+.header-sep { width: 1px; height: 26px; background: var(--gold-border); margin: 0 20px; }
+
+nav { display: flex; gap: 2px; }
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Jost', sans-serif; font-size: 12px;
+  font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--stone-light);
+  padding: 7px 14px; border-radius: var(--r);
+  transition: all 0.18s;
+}
+.nav-btn:hover { color: var(--cream); background: var(--surface2); }
+.nav-btn.active { color: var(--gold); background: var(--gold-dim); }
+
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.cave-badge {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; font-style: italic; color: var(--stone-light);
+  padding: 3px 10px; border-radius: 99px;
+  border: var(--border);
+  background: var(--surface);
+}
+
+/* ══════ MAIN ══════ */
+main { flex: 1; padding: 32px 32px 48px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+/* ══════ SCREENS ══════ */
+.screen { display: none; animation: fadeUp 0.3s ease; }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ══════ PAGE HEADER ══════ */
+.page-hd { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px; font-weight: 300; font-style: italic;
+  color: var(--cream); line-height: 1;
+}
+.page-title strong { font-weight: 600; color: var(--gold); font-style: normal; }
+.page-sub { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); margin-top: 5px; }
+
+/* ══════ GRID ══════ */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+/* ══════ KPI ══════ */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 28px; }
+.kpi {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  border: var(--border); border-radius: var(--r2);
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.kpi::before {
+  content: attr(data-icon);
+  position: absolute; right: 14px; top: 14px;
+  font-size: 22px; opacity: 0.25;
+}
+.kpi-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 300; color: var(--gold);
+  line-height: 1; margin-bottom: 5px;
+}
+.kpi-lbl { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone-light); }
+.kpi-sub { font-size: 11px; color: var(--stone); margin-top: 4px; }
+.kpi.alert .kpi-val { color: #E87070; }
+
+/* ══════ CARD ══════ */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: var(--border); border-radius: var(--r2);
+  padding: 22px 24px;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600; color: var(--gold);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200,168,75,0.15);
+}
+
+/* ══════ BUTTONS ══════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 9px 18px; border-radius: var(--r); border: 1px solid transparent;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap; text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--gold); border-color: var(--gold-border); }
+.btn-outline:hover { background: var(--gold-dim); border-color: var(--gold); }
+.btn-ghost { background: transparent; color: var(--stone-light); border-color: rgba(255,255,255,0.1); }
+.btn-ghost:hover { color: var(--cream); border-color: var(--stone-light); }
+.btn-danger { background: rgba(192,57,43,0.15); color: #E87070; border-color: rgba(192,57,43,0.35); }
+.btn-danger:hover { background: rgba(192,57,43,0.28); }
+.btn-sm { padding: 5px 12px; font-size: 11px; }
+.btn-xs { padding: 3px 8px; font-size: 10px; }
+
+/* ══════ FORM ══════ */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone-light); margin-bottom: 7px; }
+.form-label .req { color: var(--gold); margin-left: 2px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(200,168,75,0.22);
+  border-radius: var(--r); color: var(--cream);
+  font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 300;
+  padding: 9px 13px; transition: all 0.15s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(0,0,0,0.4);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.08);
+}
+.form-input::placeholder { color: var(--stone); }
+.form-select option { background: var(--bg2); color: var(--cream); }
+.form-textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.form-hint { font-size: 11px; color: var(--stone); margin-top: 4px; }
+
+/* ══════ TABLE ══════ */
+.tbl-wrap { overflow-x: auto; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--stone); font-weight: 500; padding: 10px 12px;
+  border-bottom: 1px solid var(--gold-border); text-align: left;
+  white-space: nowrap; background: transparent;
+}
+thead th.sort-active { color: var(--gold); cursor: pointer; }
+thead th.sortable { cursor: pointer; }
+thead th.sortable:hover { color: var(--stone-light); }
+tbody tr { border-bottom: 1px solid rgba(200,168,75,0.07); transition: background 0.12s; }
+tbody tr:hover { background: rgba(255,255,255,0.025); }
+tbody td { padding: 10px 12px; color: var(--cream-dim); vertical-align: middle; }
+tbody td.name-cell { color: var(--cream); font-weight: 400; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ══════ COLOR ══════ */
+.color-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  vertical-align: middle; margin-right: 6px; flex-shrink: 0;
+}
+.c-rouge       { background: #8B1A1A; box-shadow: 0 0 4px rgba(139,26,26,0.8); }
+.c-blanc       { background: #C8B84A; box-shadow: 0 0 4px rgba(200,184,74,0.7); }
+.c-rose        { background: #C8607A; box-shadow: 0 0 4px rgba(200,96,122,0.7); }
+.c-effervescent{ background: #6AA8C8; box-shadow: 0 0 4px rgba(106,168,200,0.7); }
+.c-autre       { background: #7A6A5A; }
+
+/* ══════ BADGES ══════ */
+.badge {
+  display: inline-block; font-size: 10px; letter-spacing: 0.05em; font-weight: 500;
+  padding: 2px 9px; border-radius: 99px; white-space: nowrap;
+}
+.badge-boire  { background: rgba(90,154,90,0.18); color: #88D088; border: 1px solid rgba(90,154,90,0.3); }
+.badge-garder { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+.badge-zero   { background: rgba(192,57,43,0.15); color: #E87070; border: 1px solid rgba(192,57,43,0.3); }
+.badge-bientot{ background: rgba(200,140,40,0.2); color: #E0A050; border: 1px solid rgba(200,140,40,0.3); }
+
+/* ══════ FILTER BAR ══════ */
+.filter-bar {
+  display: flex; gap: 10px; align-items: center;
+  margin-bottom: 18px; flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--surface); border: var(--border); border-radius: var(--r2);
+}
+.filter-bar .form-input { flex: 1; min-width: 160px; }
+.filter-bar .form-select { width: auto; min-width: 120px; }
+.filter-count { font-size: 11px; color: var(--stone); margin-left: auto; white-space: nowrap; }
+
+/* ══════ MODAL ══════ */
+.modal-bd {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.22s;
+}
+.modal-bd.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: linear-gradient(160deg, #2C1010 0%, #1E0A0A 100%);
+  border: var(--border); border-radius: 12px;
+  padding: 32px; width: 100%; max-width: 660px;
+  max-height: 92vh; overflow-y: auto;
+  box-shadow: var(--shadow);
+  transform: translateY(16px) scale(0.98); transition: transform 0.22s;
+}
+.modal-bd.open .modal { transform: none; }
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 600; color: var(--gold);
+  margin-bottom: 24px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(200,168,75,0.2);
+}
+.modal-footer {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-top: 24px; padding-top: 18px;
+  border-top: 1px solid rgba(200,168,75,0.15);
+}
+.modal-sm { max-width: 400px; }
+
+/* ══════ CHARTS ══════ */
+.bar-item { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--stone-light); margin-bottom: 4px; }
+.bar-label span:last-child { color: var(--gold); }
+.bar-track { height: 5px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--red) 0%, var(--gold) 100%); border-radius: 99px; transition: width 0.5s ease; }
+
+/* ══════ LIEU CARD ══════ */
+.lieu-card {
+  background: rgba(255,255,255,0.03);
+  border: var(--border); border-radius: var(--r2);
+  padding: 18px 20px;
+  transition: border-color 0.2s;
+}
+.lieu-card:hover { border-color: rgba(200,168,75,0.5); }
+.lieu-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 600; color: var(--gold-light);
+  margin-bottom: 4px;
+}
+.lieu-card-desc { font-size: 12px; color: var(--stone); margin-bottom: 14px; min-height: 16px; }
+.etage-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--stone-light); padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.etage-row:last-of-type { border: none; }
+.etage-row .qty { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 15px; }
+.lieu-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(200,168,75,0.1); }
+
+/* ══════ DONUT ══════ */
+.donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.donut-legend { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.legend-row { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--stone-light); }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.legend-val { margin-left: auto; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+.legend-pct { color: var(--stone); font-size: 11px; margin-left: 4px; }
+
+/* ══════ EMPTY STATE ══════ */
+.empty { text-align: center; padding: 56px 20px; }
+.empty-icon { font-size: 44px; opacity: 0.35; margin-bottom: 14px; }
+.empty h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  font-weight: 300; font-style: italic; color: var(--cream-dim); margin-bottom: 8px;
+}
+.empty p { font-size: 13px; color: var(--stone); margin-bottom: 22px; }
+
+/* ══════ WELCOME ══════ */
+.welcome-wrap { max-width: 540px; margin: 64px auto; text-align: center; }
+.welcome-icon { font-size: 56px; margin-bottom: 20px; }
+.welcome-wrap h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px; font-weight: 300; font-style: italic;
+  color: var(--gold); margin-bottom: 8px; line-height: 1.1;
+}
+.welcome-wrap p { font-size: 14px; color: var(--stone-light); line-height: 1.8; margin-bottom: 28px; max-width: 380px; margin-left: auto; margin-right: auto; }
+
+/* ══════ SETTINGS ══════ */
+.settings-section { margin-bottom: 32px; }
+.settings-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 600; color: var(--gold);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(200,168,75,0.15);
+}
+
+/* ══════ ALERTS ══════ */
+.alert-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px; border-radius: var(--r);
+  background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.3);
+  margin-bottom: 20px; font-size: 13px; color: #E87070;
+}
+
+/* ══════ MULTI-CAVE SELECTOR ══════ */
+.cave-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 99px;
+  border: var(--border); background: var(--surface);
+  font-size: 12px; color: var(--stone-light); cursor: pointer;
+  transition: all 0.15s;
+}
+.cave-pill.active { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+.cave-pill:hover { border-color: var(--gold); }
+
+/* ══════ TOAST ══════ */
+.toast {
+  position: fixed; bottom: 26px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink); color: var(--cream);
+  font-size: 13px; padding: 11px 22px; border-radius: 99px;
+  border: var(--border); box-shadow: var(--shadow);
+  opacity: 0; transition: all 0.22s; pointer-events: none; z-index: 500;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══════ RESPONSIVE ══════ */
+@media (max-width: 800px) {
+  main { padding: 16px; }
+  .kpi-grid { grid-template-columns: repeat(2,1fr); }
+  .g3, .g4 { grid-template-columns: repeat(2,1fr); }
+  .g2 { grid-template-columns: 1fr; }
+  nav { display: none; }
+  header { padding: 0 16px; }
+  .form-row, .form-row3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="logo">
+    <span class="logo-icon">🍷</span>
+    Cave <em>à Vin</em>
+  </div>
+  <div class="header-sep"></div>
+  <nav id="main-nav">
+    <button class="nav-btn active" data-screen="dashboard">Tableau de bord</button>
+    <button class="nav-btn" data-screen="bottles">Cave</button>
+    <button class="nav-btn" data-screen="lieux">Lieux</button>
+    <button class="nav-btn" data-screen="settings">Réglages</button>
+  </nav>
+  <div class="header-right">
+    <div id="multi-cave-nav" style="display:flex;gap:6px;"></div>
+    <span class="cave-badge" id="hdr-cave-name" style="display:none;"></span>
+    <button class="btn btn-gold btn-sm" onclick="UI.openBottleModal()">＋ Ajouter</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ──────── WELCOME ──────── -->
+<div id="screen-welcome" class="screen active">
+  <div class="welcome-wrap">
+    <div class="welcome-icon">🍾</div>
+    <h1>Bienvenue dans votre Cave</h1>
+    <p>Commencez par donner un nom à votre cave et définir vos lieux de stockage. Vous gérerez ensuite votre collection avec précision.</p>
+    <button class="btn btn-gold" onclick="Nav.go('settings'); setTimeout(()=>document.getElementById('cave-name-input').focus(),300)">
+      Configurer ma cave →
+    </button>
+  </div>
+</div>
+
+<!-- ──────── DASHBOARD ──────── -->
+<div id="screen-dashboard" class="screen">
+  <div class="page-hd">
+    <div>
+      <div class="page-title"><strong id="dash-cave-title">Ma Cave</strong></div>
+      <div class="page-sub" id="dash-cave-sub">Vue d'ensemble de votre collection</div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="UI.openBottleModal()">＋ Nouvelle bouteille</button>
+  </div>
+
+  <div id="zero-alerts"></div>
+
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi" data-icon="🍾"><div class="kpi-val" id="kpi-total">—</div><div class="kpi-lbl">Bouteilles</div></div>
+    <div class="kpi" data-icon="💶"><div class="kpi-val" id="kpi-value">—</div><div class="kpi-lbl">Valeur estimée</div></div>
+    <div class="kpi" data-icon="🥂"><div class="kpi-val" id="kpi-boire">—</div><div class="kpi-lbl">À boire maintenant</div><div class="kpi-sub" id="kpi-boire-sub"></div></div>
+    <div class="kpi" data-icon="📦"><div class="kpi-val" id="kpi-refs">—</div><div class="kpi-lbl">Références</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-title">Répartition par couleur</div>
+      <div class="donut-wrap">
+        <canvas id="donut-cvs" width="110" height="110" style="flex-shrink:0;"></canvas>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top régions</div>
+      <div id="region-bars"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Stock par lieu &amp; niveau</div>
+    <div id="lieu-stock-grid"></div>
+  </div>
+</div>
+
+<!-- ──────── BOTTLES ──────── -->
+<div id="screen-bottles" class="screen">
+  <div class="page-hd">
+    <div>
+      <div class="page-title">Ma <strong>Cave</strong></div>
+      <div class="page-sub">Inventaire complet · <span id="bottle-count-sub">0</span> bouteille(s)</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" onclick="Data.exportCSV()">↓ CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="Data.exportJSON()">↓ JSON</button>
+      <button class="btn btn-gold btn-sm" onclick="UI.openBottleModal()">＋ Bouteille</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" class="form-input" id="q-search" placeholder="🔍  Nom, région, appellation…" oninput="Render.bottles()">
+    <select class="form-select" id="q-color" onchange="Render.bottles()">
+      <option value="">Toutes couleurs</option>
+      <option value="rouge">Rouge</option>
+      <option value="blanc">Blanc</option>
+      <option value="rose">Rosé</option>
+      <option value="effervescent">Effervescent</option>
+      <option value="autre">Autre</option>
+    </select>
+    <select class="form-select" id="q-statut" onchange="Render.bottles()">
+      <option value="">Tous statuts</option>
+      <option value="boire">À boire maintenant</option>
+      <option value="bientot">À boire bientôt (≤2 ans)</option>
+      <option value="garder">À garder</option>
+      <option value="zero">Stock zéro</option>
+    </select>
+    <select class="form-select" id="q-lieu" onchange="Render.bottles()">
+      <option value="">Tous lieux</option>
+    </select>
+    <select class="form-select" id="q-sort" onchange="Render.bottles()">
+      <option value="name">Trier : Nom</option>
+      <option value="year">Trier : Millésime</option>
+      <option value="qty">Trier : Quantité</option>
+      <option value="price">Trier : Prix</option>
+      <option value="garde">Trier : Fin de garde</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" onclick="Render.resetFilters()">✕ Filtres</button>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:30px;"></th>
+          <th>Vin</th>
+          <th>Région</th>
+          <th>Millésime</th>
+          <th>Qté</th>
+          <th>Prix unit.</th>
+          <th>Fin garde</th>
+          <th>Statut</th>
+          <th>Lieu / Niveau</th>
+          <th style="width:90px;"></th>
+        </tr>
+      </thead>
+      <tbody id="bottles-tbody"></tbody>
+    </table>
+  </div>
+  <div id="bottles-empty" class="empty" style="display:none;">
+    <div class="empty-icon">🍾</div>
+    <h3>Cave vide</h3>
+    <p>Commencez par ajouter vos premières bouteilles.</p>
+    <button class="btn btn-gold" onclick="UI.openBottleModal()">＋ Première bouteille</button>
+  </div>
+</div>
+
+<!-- ──────── LIEUX ──────── -->
+<div id="screen-lieux" class="screen">
+  <div class="page-hd">
+    <div>
+      <div class="page-title">Lieux de <strong>stockage</strong></div>
+      <div class="page-sub">Caves, annexes, résidences secondaires…</div>
+    </div>
+    <button class="btn btn-gold btn-sm" onclick="UI.openLieuModal()">＋ Nouveau lieu</button>
+  </div>
+  <div class="g3" id="lieux-grid"></div>
+  <div id="lieux-empty" class="empty" style="display:none;">
+    <div class="empty-icon">🏚</div>
+    <h3>Aucun lieu défini</h3>
+    <p>Créez vos espaces de stockage pour organiser votre cave.</p>
+    <button class="btn btn-gold" onclick="UI.openLieuModal()">＋ Premier lieu</button>
+  </div>
+</div>
+
+<!-- ──────── SETTINGS ──────── -->
+<div id="screen-settings" class="screen">
+  <div class="page-hd">
+    <div>
+      <div class="page-title">Réglages <strong>de la cave</strong></div>
+      <div class="page-sub">Configuration, multi-caves, données</div>
+    </div>
+  </div>
+
+  <!-- Multi-cave selector -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">🍷 Mes caves</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="cave-pills"></div>
+    <button class="btn btn-outline btn-sm" onclick="UI.createNewCave()">＋ Nouvelle cave</button>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Informations</div>
+      <div class="form-group">
+        <label class="form-label">Nom de la cave <span class="req">*</span></label>
+        <input type="text" class="form-input" id="cave-name-input" placeholder="Ex : Cave Familiale Dupont">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="cave-desc-input" placeholder="Localisation, température, notes…"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="Data.saveCaveInfo()">Sauvegarder</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Données &amp; Sauvegarde</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-outline" onclick="Data.exportJSON()">↓ Exporter sauvegarde JSON</button>
+        <label class="btn btn-ghost" style="cursor:pointer;justify-content:center;">
+          ↑ Restaurer depuis JSON
+          <input type="file" accept=".json" onchange="Data.importJSON(event)" style="display:none;">
+        </label>
+        <button class="btn btn-outline" onclick="Data.exportCSV()">↓ Exporter inventaire CSV</button>
+        <div style="margin-top:8px; padding-top:14px; border-top: 1px solid rgba(200,168,75,0.1);">
+          <button class="btn btn-danger btn-sm" onclick="Data.confirmReset()">⚠ Effacer toutes les données</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div><!-- /#app -->
+
+<!-- ══════ MODALS ══════ -->
+
+<!-- BOUTEILLE -->
+<div class="modal-bd" id="m-bottle" onclick="UI.closeOnBd(event,'m-bottle')">
+<div class="modal">
+  <div class="modal-title" id="m-bottle-title">Nouvelle bouteille</div>
+  <input type="hidden" id="edit-id">
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Nom du vin <span class="req">*</span></label>
+      <input type="text" class="form-input" id="f-name" placeholder="Ex : Château Pétrus">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Couleur <span class="req">*</span></label>
+      <select class="form-select" id="f-color">
+        <option value="rouge">🔴 Rouge</option>
+        <option value="blanc">🟡 Blanc</option>
+        <option value="rose">🌸 Rosé</option>
+        <option value="effervescent">💧 Effervescent</option>
+        <option value="autre">⚫ Autre</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Région <span class="req">*</span></label>
+      <input type="text" class="form-input" id="f-region" list="regions-list" placeholder="Ex : Bordeaux">
+      <datalist id="regions-list">
+        <option value="Bordeaux"><option value="Bourgogne"><option value="Champagne">
+        <option value="Rhône"><option value="Loire"><option value="Alsace">
+        <option value="Languedoc-Roussillon"><option value="Provence"><option value="Sud-Ouest">
+        <option value="Corse"><option value="Toscane"><option value="Piémont">
+        <option value="Rioja"><option value="Ribera del Duero"><option value="Napa Valley">
+      </datalist>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Appellation</label>
+      <input type="text" class="form-input" id="f-appellation" placeholder="Ex : Pomerol, Gevrey-Chambertin">
+    </div>
+  </div>
+  <div class="form-row3">
+    <div class="form-group">
+      <label class="form-label">Millésime <span class="req">*</span></label>
+      <input type="number" class="form-input" id="f-year" placeholder="2019" min="1800" max="2099">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Quantité <span class="req">*</span></label>
+      <input type="number" class="form-input" id="f-qty" placeholder="6" min="0" step="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Prix unitaire (€)</label>
+      <input type="number" class="form-input" id="f-price" placeholder="0.00" step="0.01" min="0">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Date d'achat</label>
+      <input type="date" class="form-input" id="f-buydate">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fin de garde (année)</label>
+      <input type="number" class="form-input" id="f-garde" placeholder="2032" min="1900" max="2099">
+      <div class="form-hint">Laisser vide si non connue</div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Lieu de stockage <span class="req">*</span></label>
+      <select class="form-select" id="f-lieu" onchange="UI.updateEtageOpts()">
+        <option value="">— Choisir —</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Étage / Niveau</label>
+      <select class="form-select" id="f-etage">
+        <option value="">— Choisir un lieu —</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Notes personnelles</label>
+    <textarea class="form-textarea" id="f-notes" placeholder="Dégustations, accords, impressions de garde…"></textarea>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="UI.close('m-bottle')">Annuler</button>
+    <button class="btn btn-gold" onclick="Data.saveBottle()">Enregistrer</button>
+  </div>
+</div>
+</div>
+
+<!-- CONSOMMER -->
+<div class="modal-bd" id="m-consume" onclick="UI.closeOnBd(event,'m-consume')">
+<div class="modal modal-sm">
+  <div class="modal-title">Retirer des bouteilles</div>
+  <p style="font-size:13px;color:var(--stone-light);margin-bottom:18px;" id="consume-label"></p>
+  <div class="form-group">
+    <label class="form-label">Quantité à retirer</label>
+    <input type="number" class="form-input" id="consume-qty" min="1" value="1">
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="UI.close('m-consume')">Annuler</button>
+    <button class="btn btn-danger" onclick="Data.doConsume()">Retirer</button>
+  </div>
+</div>
+</div>
+
+<!-- LIEU -->
+<div class="modal-bd" id="m-lieu" onclick="UI.closeOnBd(event,'m-lieu')">
+<div class="modal modal-sm" style="max-width:500px;">
+  <div class="modal-title" id="m-lieu-title">Nouveau lieu</div>
+  <input type="hidden" id="lieu-edit-id">
+  <div class="form-group">
+    <label class="form-label">Nom du lieu <span class="req">*</span></label>
+    <input type="text" class="form-input" id="lieu-name" placeholder="Ex : Cave principale">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-input" id="lieu-desc" placeholder="Ex : Sous-sol, 12°C, humidité 70%">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Étages / Niveaux</label>
+    <input type="text" class="form-input" id="lieu-etages" placeholder="Ex : Casier A, Casier B, Étagère haute">
+    <div class="form-hint">Séparer par des virgules</div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="UI.close('m-lieu')">Annuler</button>
+    <button class="btn btn-gold" onclick="Data.saveLieu()">Enregistrer</button>
+  </div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════ JAVASCRIPT ══════ -->
+<script>
+'use strict';
+
+// ════════════════════════════════════════════════
+// DB — multi-cave localStorage
+// ════════════════════════════════════════════════
+const DB = (() => {
+  const KEY = 'cave_v2';
+  const defaults = () => ({
+    caves: [{ id: uid(), name: '', desc: '' }],
+    activeCaveId: null,
+    lieux: [],
+    bottles: []
+  });
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch { return defaults(); }
+  }
+  function save(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function get() { return load(); }
+  function set(db) { save(db); }
+  function activeCave(db) {
+    return db.caves.find(c => c.id === db.activeCaveId) || db.caves[0];
+  }
+  function lieuFor(db, id) { return db.lieux.find(l => l.id === id); }
+  function bottlesFor(db, caveId) { return db.bottles.filter(b => b.caveId === caveId); }
+  return { get, set, activeCave, lieuFor, bottlesFor };
+})();
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+// ════════════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════════════
+const Nav = (() => {
+  function go(name) {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    if (!cave.name && name !== 'settings' && name !== 'welcome') { go('welcome'); return; }
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('screen-' + name)?.classList.add('active');
+    document.querySelector(`.nav-btn[data-screen="${name}"]`)?.classList.add('active');
+    if (name === 'dashboard') Render.dashboard();
+    if (name === 'bottles') { Render.lieuFilterOpts(); Render.bottles(); }
+    if (name === 'lieux') Render.lieux();
+    if (name === 'settings') Render.settings();
+  }
+  return { go };
+})();
+
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => Nav.go(b.dataset.screen)));
+
+// ════════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════════
+const year = () => new Date().getFullYear();
+
+function statut(b) {
+  const yr = year();
+  if (b.qty <= 0) return 'zero';
+  if (!b.garde) return 'boire'; // no date = drinkable now
+  if (b.garde <= yr) return 'boire';
+  if (b.garde <= yr + 2) return 'bientot';
+  return 'garder';
+}
+
+function statutBadge(b) {
+  const s = statut(b);
+  const map = {
+    zero: '<span class="badge badge-zero">Stock zéro</span>',
+    boire: '<span class="badge badge-boire">À boire</span>',
+    bientot: '<span class="badge badge-bientot">Bientôt</span>',
+    garder: '<span class="badge badge-garder">À garder</span>'
+  };
+  return map[s] || '';
+}
+
+function colorDot(c) { return `<span class="color-dot c-${c}"></span>`; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n) { return Number(n).toLocaleString('fr-FR', {minimumFractionDigits:0, maximumFractionDigits:0}); }
+
+// ════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════
+const Render = (() => {
+
+  function header() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const el = document.getElementById('hdr-cave-name');
+    if (cave.name) { el.textContent = cave.name; el.style.display = ''; }
+    else el.style.display = 'none';
+
+    // Multi-cave nav
+    const nav = document.getElementById('multi-cave-nav');
+    if (db.caves.length > 1) {
+      nav.innerHTML = db.caves.map(c => `
+        <span class="cave-pill ${c.id===db.activeCaveId?'active':''}" onclick="Data.switchCave('${c.id}')">
+          🍷 ${esc(c.name||'Sans nom')}
+        </span>`).join('');
+    } else { nav.innerHTML = ''; }
+  }
+
+  function dashboard() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const bottles = DB.bottlesFor(db, cave.id);
+    const yr = year();
+
+    document.getElementById('dash-cave-title').textContent = cave.name || 'Ma Cave';
+    document.getElementById('dash-cave-sub').textContent = `${cave.desc || 'Vue d\'ensemble de votre collection'}`;
+
+    const total = bottles.reduce((s,b) => s + b.qty, 0);
+    const value = bottles.reduce((s,b) => s + b.qty * (b.price||0), 0);
+    const boireList = bottles.filter(b => statut(b) === 'boire');
+    const boire = boireList.reduce((s,b)=>s+b.qty, 0);
+
+    document.getElementById('kpi-total').textContent = fmt(total);
+    document.getElementById('kpi-value').textContent = fmt(value) + ' €';
+    document.getElementById('kpi-boire').textContent = fmt(boire);
+    document.getElementById('kpi-boire-sub').textContent = boireList.length + ' référence(s)';
+    document.getElementById('kpi-refs').textContent = bottles.length;
+
+    // Zero alerts
+    const zeros = bottles.filter(b=>b.qty<=0);
+    const alertEl = document.getElementById('zero-alerts');
+    if (zeros.length) {
+      alertEl.innerHTML = `<div class="alert-banner">⚠ ${zeros.length} référence(s) en rupture de stock : ${zeros.map(b=>esc(b.name)).join(', ')}</div>`;
+    } else alertEl.innerHTML = '';
+
+    donutChart(bottles);
+    regionBars(bottles);
+    lieuStockGrid(db, bottles);
+  }
+
+  function donutChart(bottles) {
+    const colors = {
+      rouge: {hex:'#8B1A1A', label:'Rouge'},
+      blanc: {hex:'#C8B84A', label:'Blanc'},
+      rose:  {hex:'#C8607A', label:'Rosé'},
+      effervescent:{hex:'#6AA8C8', label:'Effervescent'},
+      autre: {hex:'#7A6A5A', label:'Autre'}
+    };
+    const counts = {};
+    bottles.forEach(b => { counts[b.color] = (counts[b.color]||0) + b.qty; });
+    const total = Object.values(counts).reduce((a,b)=>a+b,0) || 1;
+
+    const cvs = document.getElementById('donut-cvs');
+    const ctx = cvs.getContext('2d');
+    ctx.clearRect(0,0,110,110);
+    let start = -Math.PI/2;
+    Object.keys(colors).filter(k=>counts[k]).forEach(k => {
+      const slice = (counts[k]/total)*2*Math.PI;
+      ctx.beginPath(); ctx.moveTo(55,55);
+      ctx.arc(55,55,50,start,start+slice);
+      ctx.closePath(); ctx.fillStyle = colors[k].hex; ctx.fill();
+      start += slice;
+    });
+    ctx.beginPath(); ctx.arc(55,55,24,0,2*Math.PI);
+    ctx.fillStyle='#1E0A0A'; ctx.fill();
+
+    const legend = document.getElementById('donut-legend');
+    legend.innerHTML = Object.keys(colors).filter(k=>counts[k]).map(k => `
+      <div class="legend-row">
+        <span class="legend-swatch" style="background:${colors[k].hex};"></span>
+        <span>${colors[k].label}</span>
+        <span class="legend-val">${counts[k]}</span>
+        <span class="legend-pct">${Math.round(counts[k]/total*100)}%</span>
+      </div>`).join('');
+  }
+
+  function regionBars(bottles) {
+    const counts = {};
+    bottles.forEach(b => { counts[b.region] = (counts[b.region]||0) + b.qty; });
+    const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const max = sorted[0]?.[1] || 1;
+    const el = document.getElementById('region-bars');
+    if (!sorted.length) { el.innerHTML='<p style="color:var(--stone);font-size:13px;">Aucune donnée</p>'; return; }
+    el.innerHTML = sorted.map(([r,n]) => `
+      <div class="bar-item">
+        <div class="bar-label"><span>${esc(r)}</span><span>${n}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div>
+      </div>`).join('');
+  }
+
+  function lieuStockGrid(db, bottles) {
+    const el = document.getElementById('lieu-stock-grid');
+    const cave = DB.activeCave(db);
+    const lieux = db.lieux.filter(l=>l.caveId===cave.id);
+    if (!lieux.length) { el.innerHTML='<p style="color:var(--stone);font-size:13px;">Aucun lieu défini. <a href="#" onclick="Nav.go(\'lieux\')" style="color:var(--gold);">Ajouter un lieu →</a></p>'; return; }
+    el.innerHTML = `<div class="g3">` + lieux.map(l => {
+      const lb = bottles.filter(b=>b.lieu===l.id);
+      const total = lb.reduce((s,b)=>s+b.qty,0);
+      return `<div class="lieu-card" style="padding:16px 18px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold-light);margin-bottom:10px;">
+          🏛 ${esc(l.name)} <span style="font-size:12px;color:var(--stone);font-family:'Jost';">(${total})</span>
+        </div>
+        ${l.etages.map(e=>{
+          const q=lb.filter(b=>b.etage===e).reduce((s,b)=>s+b.qty,0);
+          return `<div class="etage-row"><span>${esc(e)}</span><span class="qty">${q}</span></div>`;
+        }).join('')}
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  function bottles() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const allBottles = DB.bottlesFor(db, cave.id);
+
+    const q = (document.getElementById('q-search').value||'').toLowerCase();
+    const fc = document.getElementById('q-color').value;
+    const fs = document.getElementById('q-statut').value;
+    const fl = document.getElementById('q-lieu').value;
+    const sort = document.getElementById('q-sort').value;
+
+    let list = allBottles.filter(b => {
+      if (q && !b.name.toLowerCase().includes(q) && !b.region.toLowerCase().includes(q) && !(b.appellation||'').toLowerCase().includes(q)) return false;
+      if (fc && b.color !== fc) return false;
+      if (fs && statut(b) !== fs) return false;
+      if (fl && b.lieu !== fl) return false;
+      return true;
+    });
+
+    list.sort((a,b) => {
+      if (sort==='year') return a.year-b.year;
+      if (sort==='qty') return b.qty-a.qty;
+      if (sort==='price') return (b.price||0)-(a.price||0);
+      if (sort==='garde') return (a.garde||9999)-(b.garde||9999);
+      return a.name.localeCompare(b.name,'fr');
+    });
+
+    const tbody = document.getElementById('bottles-tbody');
+    const empty = document.getElementById('bottles-empty');
+    const count = document.getElementById('bottle-count-sub');
+    count.textContent = fmt(allBottles.reduce((s,b)=>s+b.qty,0));
+    document.getElementById('filter-count').textContent = `${list.length} / ${allBottles.length} référence(s)`;
+
+    if (!list.length) {
+      tbody.innerHTML=''; tbody.closest('table').style.display='none'; empty.style.display='';
+    } else {
+      tbody.closest('table').style.display=''; empty.style.display='none';
+      tbody.innerHTML = list.map(b => {
+        const lieu = DB.lieuFor(db, b.lieu);
+        const lieuTxt = lieu ? lieu.name + (b.etage ? ' › '+b.etage : '') : '—';
+        const priceTxt = b.price ? b.price.toFixed(2)+'€' : '—';
+        return `<tr>
+          <td>${colorDot(b.color)}</td>
+          <td class="name-cell" title="${esc(b.name)}">${esc(b.name)}</td>
+          <td style="color:var(--stone-light);">${esc(b.region)}${b.appellation?`<span style="color:var(--stone);"> · ${esc(b.appellation)}</span>`:''}</td>
+          <td style="font-family:'Cormorant Garamond',serif;font-size:16px;">${b.year}</td>
+          <td style="font-weight:500;color:${b.qty<=0?'#E87070':b.qty<=2?'var(--gold)':'var(--cream)'};">${b.qty}</td>
+          <td style="color:var(--stone-light);">${priceTxt}</td>
+          <td style="color:var(--stone-light);">${b.garde||'—'}</td>
+          <td>${statutBadge(b)}</td>
+          <td style="font-size:12px;color:var(--stone);">${esc(lieuTxt)}</td>
+          <td>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-ghost btn-xs" onclick="UI.openConsumeModal('${b.id}')" title="Retirer">−</button>
+              <button class="btn btn-ghost btn-xs" onclick="UI.openBottleModal('${b.id}')" title="Modifier">✎</button>
+              <button class="btn btn-danger btn-xs" onclick="Data.deleteBottle('${b.id}')" title="Supprimer">✕</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+  }
+
+  function lieux() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const list = db.lieux.filter(l=>l.caveId===cave.id);
+    const grid = document.getElementById('lieux-grid');
+    const empty = document.getElementById('lieux-empty');
+    if (!list.length) { grid.innerHTML=''; empty.style.display=''; return; }
+    empty.style.display='none';
+
+    grid.innerHTML = list.map(l => {
+      const lb = db.bottles.filter(b=>b.caveId===cave.id && b.lieu===l.id);
+      const total = lb.reduce((s,b)=>s+b.qty,0);
+      return `<div class="lieu-card">
+        <div class="lieu-card-name">🏛 ${esc(l.name)}</div>
+        <div class="lieu-card-desc">${esc(l.desc||'')}</div>
+        <div style="margin-bottom:8px;font-size:11px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">
+          ${l.etages.length} niveau(x) · ${total} bouteille(s)
+        </div>
+        ${l.etages.map(e=>{
+          const q=lb.filter(b=>b.etage===e).reduce((s,b)=>s+b.qty,0);
+          return `<div class="etage-row"><span>${esc(e)}</span><span class="qty">${q}</span></div>`;
+        }).join('')}
+        <div class="lieu-actions">
+          <button class="btn btn-ghost btn-sm" onclick="UI.openLieuModal('${l.id}')">Modifier</button>
+          <button class="btn btn-danger btn-sm" onclick="Data.deleteLieu('${l.id}')">Supprimer</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function lieuFilterOpts() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const list = db.lieux.filter(l=>l.caveId===cave.id);
+    const sel = document.getElementById('q-lieu');
+    sel.innerHTML = '<option value="">Tous lieux</option>' +
+      list.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  }
+
+  function settings() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    document.getElementById('cave-name-input').value = cave.name||'';
+    document.getElementById('cave-desc-input').value = cave.desc||'';
+    // pills
+    const pills = document.getElementById('cave-pills');
+    pills.innerHTML = db.caves.map(c=>`
+      <span class="cave-pill ${c.id===db.activeCaveId||(!db.activeCaveId&&db.caves[0].id===c.id)?'active':''}" onclick="Data.switchCave('${c.id}')">
+        🍷 ${esc(c.name||'Sans nom')}
+      </span>`).join('');
+  }
+
+  function resetFilters() {
+    ['q-search','q-color','q-statut','q-lieu'].forEach(id => document.getElementById(id).value='');
+    document.getElementById('q-sort').value='name';
+    bottles();
+  }
+
+  return { header, dashboard, bottles, lieux, settings, lieuFilterOpts, resetFilters };
+})();
+
+// ════════════════════════════════════════════════
+// DATA — mutations
+// ════════════════════════════════════════════════
+const Data = (() => {
+
+  function saveCaveInfo() {
+    const name = document.getElementById('cave-name-input').value.trim();
+    if (!name) { toast('Nom de la cave requis', true); return; }
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    cave.name = name;
+    cave.desc = document.getElementById('cave-desc-input').value.trim();
+    if (!db.activeCaveId) db.activeCaveId = cave.id;
+    DB.set(db);
+    Render.header();
+    Render.settings();
+    toast('Cave sauvegardée ✓');
+    setTimeout(() => Nav.go('dashboard'), 500);
+  }
+
+  function switchCave(id) {
+    const db = DB.get();
+    db.activeCaveId = id;
+    DB.set(db);
+    Render.header();
+    Render.settings();
+    Nav.go('dashboard');
+  }
+
+  function createNewCave() {
+    const db = DB.get();
+    const c = { id: uid(), name: '', desc: '' };
+    db.caves.push(c);
+    db.activeCaveId = c.id;
+    DB.set(db);
+    Render.header();
+    Nav.go('settings');
+    setTimeout(() => document.getElementById('cave-name-input').focus(), 300);
+    toast('Nouvelle cave créée. Donnez-lui un nom.');
+  }
+
+  function saveBottle() {
+    const name = document.getElementById('f-name').value.trim();
+    const region = document.getElementById('f-region').value.trim();
+    const year = parseInt(document.getElementById('f-year').value);
+    const qty = parseInt(document.getElementById('f-qty').value);
+    const lieu = document.getElementById('f-lieu').value;
+    if (!name || !region || !year || isNaN(qty) || !lieu) { toast('Champs obligatoires manquants *', true); return; }
+
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const id = document.getElementById('edit-id').value || uid();
+    const bottle = {
+      id, caveId: cave.id,
+      name, color: document.getElementById('f-color').value,
+      region, appellation: document.getElementById('f-appellation').value.trim(),
+      year, qty, price: parseFloat(document.getElementById('f-price').value)||0,
+      buyDate: document.getElementById('f-buydate').value,
+      garde: parseInt(document.getElementById('f-garde').value)||null,
+      lieu, etage: document.getElementById('f-etage').value,
+      notes: document.getElementById('f-notes').value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+    const idx = db.bottles.findIndex(x=>x.id===id);
+    if (idx>=0) db.bottles[idx]=bottle; else db.bottles.push(bottle);
+    DB.set(db);
+    UI.close('m-bottle');
+    toast('Bouteille enregistrée ✓');
+    if (document.getElementById('screen-bottles').classList.contains('active')) Render.bottles();
+    if (document.getElementById('screen-dashboard').classList.contains('active')) Render.dashboard();
+  }
+
+  function deleteBottle(id) {
+    if (!confirm('Supprimer cette bouteille définitivement ?')) return;
+    const db = DB.get();
+    db.bottles = db.bottles.filter(x=>x.id!==id);
+    DB.set(db);
+    Render.bottles();
+    toast('Bouteille supprimée');
+  }
+
+  let _consumeId = null;
+  function setConsumeId(id) { _consumeId = id; }
+  function getConsumeId() { return _consumeId; }
+
+  function doConsume() {
+    const qty = parseInt(document.getElementById('consume-qty').value)||0;
+    if (qty<1) return;
+    const db = DB.get();
+    const b = db.bottles.find(x=>x.id===_consumeId);
+    if (!b) return;
+    b.qty = Math.max(0, b.qty - qty);
+    DB.set(db);
+    UI.close('m-consume');
+    Render.bottles();
+    Render.header();
+    if (b.qty === 0) toast(`⚠ Stock épuisé — ${b.name}`, true);
+    else toast(`${qty} bouteille(s) retirée(s) ✓`);
+  }
+
+  function saveLieu() {
+    const name = document.getElementById('lieu-name').value.trim();
+    if (!name) { toast('Nom du lieu requis', true); return; }
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const id = document.getElementById('lieu-edit-id').value || uid();
+    const raw = document.getElementById('lieu-etages').value.trim();
+    const etages = raw ? raw.split(',').map(e=>e.trim()).filter(Boolean) : ['Niveau 1'];
+    const lieu = { id, caveId: cave.id, name, desc: document.getElementById('lieu-desc').value.trim(), etages };
+    const idx = db.lieux.findIndex(x=>x.id===id);
+    if (idx>=0) db.lieux[idx]=lieu; else db.lieux.push(lieu);
+    DB.set(db);
+    UI.close('m-lieu');
+    Render.lieux();
+    toast('Lieu sauvegardé ✓');
+  }
+
+  function deleteLieu(id) {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const used = db.bottles.some(b=>b.caveId===cave.id && b.lieu===id);
+    if (used && !confirm('Des bouteilles sont assignées à ce lieu. Supprimer quand même ?')) return;
+    db.lieux = db.lieux.filter(x=>x.id!==id);
+    db.bottles.forEach(b=>{ if(b.lieu===id){b.lieu='';b.etage='';} });
+    DB.set(db);
+    Render.lieux();
+    toast('Lieu supprimé');
+  }
+
+  function exportCSV() {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const bottles = DB.bottlesFor(db, cave.id);
+    const headers = ['Nom','Couleur','Région','Appellation','Millésime','Quantité','Prix (€)','Date achat','Fin garde','Lieu','Étage','Notes','Statut'];
+    const rows = bottles.map(b => {
+      const lieu = DB.lieuFor(db, b.lieu);
+      return [b.name, b.color, b.region, b.appellation||'', b.year, b.qty, b.price||'', b.buyDate||'', b.garde||'', lieu?.name||'', b.etage||'', b.notes||'', statut(b)];
+    });
+    const csv = [headers,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    dl(csv, `cave_${cave.name||'export'}_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+    toast('Export CSV téléchargé ✓');
+  }
+
+  function exportJSON() {
+    const db = DB.get();
+    dl(JSON.stringify(db,null,2), `cave_backup_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+    toast('Sauvegarde JSON téléchargée ✓');
+  }
+
+  function importJSON(e) {
+    const file = e.target.files[0]; if(!file) return;
+    const fr = new FileReader();
+    fr.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!data.caves || !data.bottles) throw new Error();
+        if (!confirm(`Importer ${data.bottles.length} bouteille(s) et ${data.lieux?.length||0} lieu(x) ? Les données actuelles seront remplacées.`)) return;
+        DB.set(data);
+        Render.header();
+        Nav.go('dashboard');
+        toast('Import réussi ✓');
+      } catch { toast('Fichier JSON invalide', true); }
+    };
+    fr.readAsText(file);
+    e.target.value='';
+  }
+
+  function confirmReset() {
+    if (confirm('Effacer TOUTES les données de toutes les caves ? Action irréversible.')) {
+      localStorage.removeItem('cave_v2');
+      location.reload();
+    }
+  }
+
+  function dl(content, filename, mime) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content],{type:mime}));
+    a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+
+  return { saveCaveInfo, switchCave, createNewCave, saveBottle, deleteBottle, doConsume, setConsumeId, saveLieu, deleteLieu, exportCSV, exportJSON, importJSON, confirmReset };
+})();
+
+// ════════════════════════════════════════════════
+// UI — modal helpers
+// ════════════════════════════════════════════════
+const UI = (() => {
+  function open(id) { document.getElementById(id).classList.add('open'); }
+  function close(id) { document.getElementById(id).classList.remove('open'); }
+  function closeOnBd(e, id) { if(e.target===document.getElementById(id)) close(id); }
+
+  function openBottleModal(id) {
+    const db = DB.get();
+    const cave = DB.activeCave(db);
+    const lieux = db.lieux.filter(l=>l.caveId===cave.id);
+    if (!lieux.length) { toast('Ajoutez d\'abord un lieu de stockage', true); Nav.go('lieux'); return; }
+
+    document.getElementById('edit-id').value = id||'';
+    document.getElementById('m-bottle-title').textContent = id ? 'Modifier la bouteille' : 'Nouvelle bouteille';
+
+    const lieuSel = document.getElementById('f-lieu');
+    lieuSel.innerHTML = '<option value="">— Choisir —</option>' + lieux.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+
+    if (id) {
+      const b = db.bottles.find(x=>x.id===id);
+      document.getElementById('f-name').value = b.name;
+      document.getElementById('f-color').value = b.color;
+      document.getElementById('f-region').value = b.region;
+      document.getElementById('f-appellation').value = b.appellation||'';
+      document.getElementById('f-year').value = b.year;
+      document.getElementById('f-qty').value = b.qty;
+      document.getElementById('f-price').value = b.price||'';
+      document.getElementById('f-buydate').value = b.buyDate||'';
+      document.getElementById('f-garde').value = b.garde||'';
+      lieuSel.value = b.lieu||'';
+      updateEtageOpts();
+      document.getElementById('f-etage').value = b.etage||'';
+      document.getElementById('f-notes').value = b.notes||'';
+    } else {
+      ['f-name','f-appellation','f-price','f-buydate','f-garde','f-notes','f-region'].forEach(i=>document.getElementById(i).value='');
+      document.getElementById('f-color').value='rouge';
+      document.getElementById('f-year').value=new Date().getFullYear();
+      document.getElementById('f-qty').value=1;
+      lieuSel.value=lieux[0].id;
+      updateEtageOpts();
+    }
+    open('m-bottle');
+  }
+
+  function updateEtageOpts() {
+    const db = DB.get();
+    const lid = document.getElementById('f-lieu').value;
+    const lieu = DB.lieuFor(db, lid);
+    const sel = document.getElementById('f-etage');
+    if (!lieu?.etages?.length) { sel.innerHTML='<option value="">Aucun niveau</option>'; return; }
+    sel.innerHTML = lieu.etages.map(e=>`<option value="${esc(e)}">${esc(e)}</option>`).join('');
+  }
+
+  function openConsumeModal(id) {
+    const db = DB.get();
+    const b = db.bottles.find(x=>x.id===id);
+    Data.setConsumeId(id);
+    document.getElementById('consume-label').textContent = `${b.name} (${b.year}) — Stock actuel : ${b.qty} bouteille(s)`;
+    document.getElementById('consume-qty').value = 1;
+    document.getElementById('consume-qty').max = b.qty;
+    open('m-consume');
+  }
+
+  function openLieuModal(id) {
+    const db = DB.get();
+    document.getElementById('lieu-edit-id').value = id||'';
+    if (id) {
+      const l = DB.lieuFor(db, id);
+      document.getElementById('lieu-name').value = l.name;
+      document.getElementById('lieu-desc').value = l.desc||'';
+      document.getElementById('lieu-etages').value = l.etages.join(', ');
+      document.getElementById('m-lieu-title').textContent = 'Modifier le lieu';
+    } else {
+      document.getElementById('lieu-name').value='';
+      document.getElementById('lieu-desc').value='';
+      document.getElementById('lieu-etages').value='';
+      document.getElementById('m-lieu-title').textContent = 'Nouveau lieu';
+    }
+    open('m-lieu');
+  }
+
+  function createNewCave() { Data.createNewCave(); }
+
+  return { open, close, closeOnBd, openBottleModal, updateEtageOpts, openConsumeModal, openLieuModal, createNewCave };
+})();
+
+// ════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════
+function toast(msg, err=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = err ? 'rgba(192,57,43,0.5)' : 'var(--gold-border)';
+  t.style.color = err ? '#E87070' : 'var(--cream)';
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ════════════════════════════════════════════════
+// KEYBOARD SHORTCUTS
+// ════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') document.querySelectorAll('.modal-bd.open').forEach(m=>m.classList.remove('open'));
+});
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const db = DB.get();
+  if (!db.activeCaveId && db.caves.length) db.activeCaveId = db.caves[0].id;
+  DB.set(db);
+  Render.header();
+  const cave = DB.activeCave(db);
+  if (cave.name) Nav.go('dashboard');
+  else Nav.go('welcome');
+});
+</script>
+</body>
+</html>
